@@ -17,6 +17,11 @@ public class ServicioTuristico {
         return duracionHoras;
     }
 
+    /** Muestra la información común del servicio turístico. */
+    public void mostrarInformacion() {
+        System.out.println(toString());
+    }
+
     @Override
     public String toString() {
         return nombre + " | Duración: " + duracionHoras + " h";

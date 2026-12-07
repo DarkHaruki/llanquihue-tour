@@ -9,6 +9,11 @@ public class PaseoLacustre extends ServicioTuristico {
     }
 
     @Override
+    public void mostrarInformacion() {
+        System.out.println(toString());
+    }
+
+    @Override
     public String toString() {
         return "Paseo lacustre: " + super.toString()
                 + " | Embarcación: " + tipoEmbarcacion;

@@ -12,8 +12,20 @@ La actividad usa herencia simple para compartir el nombre y la duración de los 
 | `model` | `RutaGastronomica` | Agrega el número de paradas. |
 | `model` | `PaseoLacustre` | Agrega el tipo de embarcación. |
 | `model` | `ExcursionCultural` | Agrega el lugar histórico. |
-| `data` | `GestorServicios` | Crea dos ejemplos de cada subclase. |
-| `ui` | `Main` | Muestra los seis ejemplos en consola. |
+| `data` | `GestorServicios` | Crea seis ejemplos y los almacena en una lista de `ServicioTuristico`. |
+| `ui` | `Main` | Recorre la lista y muestra los servicios en consola. |
+
+## Semana 7 · Polimorfismo y colecciones genéricas
+
+La jerarquía ahora define `mostrarInformacion()` en `ServicioTuristico` y lo sobrescribe en cada subclase con `@Override`. `GestorServicios` reúne seis objetos de distintos tipos en un `List<ServicioTuristico>`. `Main` recorre la lista con `for-each` y llama al método desde una referencia de la superclase, por lo que cada servicio muestra su información específica mediante despacho polimórfico.
+
+Para compilar y ejecutar esta actividad desde la carpeta `LlanquihueTourApp`:
+
+```powershell
+$fuentes = Get-ChildItem -Path src -Recurse -Filter *.java
+javac --release 17 -encoding UTF-8 -d out $fuentes.FullName
+java -cp out ui.Main
+```
 
 ### Ejecutar Main
 
