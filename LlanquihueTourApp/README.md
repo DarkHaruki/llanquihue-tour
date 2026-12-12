@@ -39,6 +39,21 @@ javac --release 17 -encoding UTF-8 -d out $fuentes.FullName
 java -cp out ui.Main
 ```
 
+## Semana 8 · Interfaces, polimorfismo y GUI
+
+La aplicación incorpora una interfaz gráfica para registrar guías turísticos, vehículos y colaboradores externos. Las tres clases heredan de `EntidadAgencia` e implementan `Registrable`, cuyo método `mostrarResumen()` entrega los datos propios de cada tipo. `GestorEntidades` mantiene un `ArrayList<Registrable>`, recorre sus elementos y usa `instanceof` para agregar información específica de cada entidad.
+
+### Ejecutar la actividad de Semana 8
+
+En IntelliJ IDEA, ejecuta `src/ui/EntidadesMain.java` con Java 17 o superior. La ventana permite ingresar los tres tipos de entidades, consultar el resumen y salir. Los datos se mantienen en memoria durante la ejecución.
+
+Desde PowerShell, ubicado en `LlanquihueTourApp`:
+
+```powershell
+$fuentes = Get-ChildItem -Path src -Recurse -Filter *.java
+javac --release 17 -encoding UTF-8 -d out $fuentes.FullName
+java -cp out ui.EntidadesMain
+```
 ## Actividades anteriores
 
 El registro de personas de Llanquihue Tour carga guías, operadores locales y proveedores de transporte desde un CSV. La consola permite listar los registros, buscar por una parte del nombre y filtrar por categoría. El proyecto también incluye el catálogo de tours de la Semana 4.
