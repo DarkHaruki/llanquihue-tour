@@ -1,6 +1,6 @@
 # Llanquihue Tour · Semana 9
 
-Evaluación Final Transversal de Desarrollo Orientado a Objetos I. Prototipo de consola en Java para registrar clientes, guías y proveedores, organizar salidas del catálogo y gestionar reservas sin exceder los cupos disponibles.
+Evaluación Final Transversal de Desarrollo Orientado a Objetos I. Aplicación de escritorio en Java Swing para registrar clientes, guías y proveedores, organizar salidas del catálogo y gestionar reservas sin exceder los cupos disponibles.
 
 ## Abrir la evaluación en IntelliJ IDEA
 
@@ -23,9 +23,26 @@ javac -encoding UTF-8 -d out "@fuentes-s9.txt"
 java -cp out ui.FinalMain
 ```
 
-Después de salir con 0, ejecutar `java -cp out Pruebas` para realizar las 20 comprobaciones. Se usan copias temporales de los archivos de prueba.
+Ejecutar `java -cp out Pruebas` para las 20 comprobaciones de lógica y `java -cp out PruebasPanel` para las cinco comprobaciones de la interfaz. Ambas usan copias temporales.
 
-## Menú
+## Interfaz gráfica
+
+En IntelliJ, abrir **FinalMain.java** y pulsar el triángulo verde junto a **main**. Elegir **Run** sin argumentos. Se abre una ventana independiente. El botón **Salir** la cierra. Usar una sola instancia a la vez.
+
+- **Salidas y cupos** permite filtrar por código, nombre o actividad, crear o editar salidas y reservar para un cliente. La tabla muestra la disponibilidad y el pie indica el resultado.
+- **Reservas** muestra el importe y el estado. Seleccionar una fila confirmada y pulsar **Anular selección** para liberar las plazas.
+- **Personas** permite buscar por RUT y registrar clientes, guías y proveedores.
+
+### Demostración con los datos iniciales
+
+1. Buscar `T01` en Salidas y cupos. La Ruta del Kuchen tiene seis plazas libres de ocho.
+2. Elegir Ana Lagos y reservar cuatro plazas. El total es $100.000 y quedan dos cupos.
+3. Solicitar tres plazas para Diego Prado. La agencia rechaza el pedido.
+4. Cerrar y volver a ejecutar. En Reservas, seleccionar la última reserva confirmada de Ana por cuatro plazas y anularla. Volver a Salidas y cupos para comprobar que hay seis plazas disponibles.
+
+## Menú opcional de consola
+
+Ejecutar `java -cp out ui.FinalMain --consola` para usar estas opciones.
 
 | Opciones | Acción |
 | --- | --- |
@@ -36,15 +53,11 @@ Después de salir con 0, ejecutar `java -cp out Pruebas` para realizar las 20 co
 | 10 y 11 | Mostrar la lista polimórfica completa o el resumen de guías y proveedores. |
 | 0 | Cerrar el programa. Cada operación se guarda al completarse. |
 
-## Cómo comprobar el control de cupos
-
-Consultar T01, Ruta del Kuchen. Hay ocho plazas y dos ocupadas. En la opción 7 ingresar `12345678-5`, `T01` y `4`. El total es $100.000 y quedan dos plazas. Solicitar tres para `11111111-1` en la misma salida. La aplicación rechaza el pedido. Reiniciar, consultar con 8, anular la reserva 2 con 9 y volver a buscar T01. Quedan seis plazas.
-
 ## Diseño del sistema
 
 | Paquete | Clases y funciones |
 | --- | --- |
-| ui | FinalMain controla la consola y recupera el menú ante entradas inválidas. |
+| ui | FinalMain inicia VentanaAgencia, que presenta las tablas y los formularios en Swing. También admite el modo de consola. |
 | model | Ficha hereda de Persona, que encapsula los datos de contacto y una Direccion. Cliente, GuiaAsignado y Proveedor especializan Ficha. Transporte y Alojamiento heredan de Proveedor. Rut valida el dígito con módulo 11. |
 | model | Tour representa una oferta del catálogo. Salida concreta su horario, actividades, tarifa, capacidad y responsables. Reserva guarda la tarifa pactada y el estado para conservar el historial. |
 | model y data | Registrable conserva mostrarResumen y agrega métodos por defecto para registrar y mostrar datos. GestorEntidades reutiliza GuiaTuristico y ColaboradorExterno en la opción 11. |

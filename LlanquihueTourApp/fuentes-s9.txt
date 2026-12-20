@@ -31,8 +31,10 @@ src/service/RegistroPersonas.java
 src/ui/CatalogoMain.java
 src/ui/EntidadesMain.java
 src/ui/FinalMain.java
+src/ui/VentanaAgencia.java
 src/ui/Main.java
 src/ui/RegistroMain.java
 src/util/Validacion.java
 src/util/Validar.java
 test/Pruebas.java
+test/PruebasPanel.java

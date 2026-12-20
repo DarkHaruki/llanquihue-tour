@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.*;
 
-/** Interfaz de consola. Ejecutar desde la carpeta LlanquihueTourApp. */
+/** Inicio gráfico por defecto. Use --consola para el menú de texto. Ejecutar desde la carpeta LlanquihueTourApp. */
 public final class FinalMain {
     private final Scanner entrada = new Scanner(System.in);
     private final Archivos archivos = new Archivos(Path.of("resources"));
@@ -20,6 +20,11 @@ public final class FinalMain {
     public FinalMain() throws IOException { agencia = archivos.cargar(); }
 
     public static void main(String[] args) {
+        if (args.length == 0 || !args[0].equals("--consola")) {
+            Archivos datos = new Archivos(Path.of("resources"));
+            javax.swing.SwingUtilities.invokeLater(() -> VentanaAgencia.abrir(datos));
+            return;
+        }
         try {
             new FinalMain().iniciar();
         } catch (IOException error) {
