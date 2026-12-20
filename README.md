@@ -12,7 +12,7 @@ cd llanquihue-tour/LlanquihueTourApp
 1. Abrir **LlanquihueTourApp** como proyecto con JDK 17 o superior. Si se descargó el ZIP de la rama, extraerlo antes.
 2. Marcar **src** como *Sources Root* si el IDE no reconoce los paquetes. Seleccionar UTF-8.
 3. Ejecutar [src/ui/FinalMain.java](LlanquihueTourApp/src/ui/FinalMain.java). El directorio de trabajo debe ser la carpeta que contiene `resources`, es decir, `LlanquihueTourApp`.
-4. Para las pruebas, marcar **test** como *Test Sources Root* y ejecutar `Pruebas.main()`. Los programas `ui.Main`, `ui.EntidadesMain`, `ui.CatalogoMain`, `ui.RegistroMain` y el JAR de registro corresponden a actividades anteriores.
+4. Para las pruebas, marcar **test** como *Test Sources Root* y ejecutar `Pruebas.main()`.
 
 ### Alternativa por terminal
 
@@ -40,7 +40,7 @@ Después de salir con 0, ejecutar `java -cp out Pruebas` para realizar las 20 co
 
 Consultar T01, Ruta del Kuchen. Hay ocho plazas y dos ocupadas. En la opción 7 ingresar `12345678-5`, `T01` y `4`. El total es $100.000 y quedan dos plazas. Solicitar tres para `11111111-1` en la misma salida. La aplicación rechaza el pedido. Reiniciar, consultar con 8, anular la reserva 2 con 9 y volver a buscar T01. Quedan seis plazas.
 
-## Diseño y continuidad del proyecto
+## Diseño del sistema
 
 | Paquete | Clases y funciones |
 | --- | --- |
@@ -52,4 +52,4 @@ Consultar T01, Ruta del Kuchen. Hay ocho plazas y dos ocupadas. En la opción 7 
 | data | Archivos utiliza GestorDatos para leer el catálogo, reconstruye las referencias por RUT y código, y guarda los cambios en TXT. |
 | util y exceptions | Validacion comprueba datos de contacto. Validar comprueba cantidades y texto. RutInvalidoException distingue errores del identificador. |
 
-[Formatos de archivos y documentación de actividades anteriores](LlanquihueTourApp/README.md)
+[Archivos de datos de la Semana 9](LlanquihueTourApp/README.md)
