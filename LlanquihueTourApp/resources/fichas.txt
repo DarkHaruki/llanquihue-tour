@@ -1,0 +1,6 @@
+Cliente|12345678-5|Ana Lagos|ana@example.org|+56900000000|Los Alerces|42|Llanquihue|
+Cliente|11111111-1|Diego Prado|diego@example.org|+56900000001|Los Lagos|72|Osorno|
+Guía|22222222-2|Paz Ríos|equipo2@example.org|+56900000002|El Lago|14|Frutillar|Español
+Guía|33333333-3|Luis Soto|equipo3@example.org|+56900000003|El Bosque|82|Puerto Varas|Inglés
+Transporte|44444444-4|Ruta Sur|equipo4@example.org|+56900000004|El Sol|54|Llanquihue|Minibús
+Alojamiento|55555555-5|Hospedaje Lago|equipo5@example.org|+56900000005|El Arrayán|24|Frutillar|Cabañas del Lago
